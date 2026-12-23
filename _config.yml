@@ -173,6 +173,13 @@ exclude:
   - Capfile
   - config
   - Dockerfile
+  - CLAUDE.md
+  - CONTRIBUTING.md
+  - Gemfile.lock
+  - add_category.py
+  - add_teaser.py
+  - markdown_generator
+  - webpage_local_hosting.txt
   - Gemfile
   - Gruntfile.js
   - gulpfile.js
@@ -261,10 +268,7 @@ defaults:
       path: ""
       type: publications
     values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
+      layout: publication
   # _portfolio
   - scope:
       path: ""
@@ -330,10 +334,10 @@ whitelist:
 #  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
 #  - <base_path/my-awesome-category/index.html ~> path: /
 category_archive:
-  type: liquid
+  type: # blank: no archive page, so no category links
   path: /categories/
 tag_archive:
-  type: liquid
+  type: # blank: no archive page, so no tag links
   path: /tags/
 # https://github.com/jekyll/jekyll-archives
 # jekyll-archives:

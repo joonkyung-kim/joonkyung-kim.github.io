@@ -63,7 +63,7 @@ The site uses Jekyll collections with specific frontmatter structures:
   - `date` - Publication date (YYYY-MM-DD format)
   - `permalink` - URL path (e.g., `/publication/paper-slug`)
 - **Optional fields**:
-  - `header.teaser` - Thumbnail image path (defaults to `/images/default-thumbnail.png`)
+  - `header.teaser` - Thumbnail image path (defaults to `/images/default-thumbnail.webp`)
   - `authors` - Author list
   - `venue` - Conference/journal name
   - `buttons` - Array of action buttons with `type` (paper/video/code) and `url`
@@ -73,12 +73,13 @@ The site uses Jekyll collections with specific frontmatter structures:
 - **Optional fields**: `excerpt`, `image.feature`, `links`
 
 #### Pages (`_pages/`)
-- Static pages: [about.md](_pages/about.md), [cv.md](_pages/cv.md), etc.
+- Static pages: [home.html](_pages/home.html), [cv.html](_pages/cv.html) (content in [_data/cv.yml](_data/cv.yml)), etc.
 - Use `permalink` for custom URLs
 - Control visibility via frontmatter
 
 ### Custom Components
-- **Publication cards**: [_includes/custom-publication.html](_includes/custom-publication.html) - Custom layout for publication listings with thumbnails and action buttons
+- **Publication rows**: [_includes/custom-publication.html](_includes/custom-publication.html) - Shared by the home page and `/publications/`; `selected: <n>` in a publication's frontmatter puts it on the home page in that order
+- **Research themes**: [_data/research.yml](_data/research.yml) - Themes and paper links on the home page
 - **Author profile**: Configured in [_config.yml](_config.yml) under `author:` section
 - **Publication categories**: Defined in [_config.yml](_config.yml) under `publication_category:` section
 

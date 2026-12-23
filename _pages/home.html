@@ -1,0 +1,79 @@
+---
+layout: wide
+permalink: /
+title: "Joonkyung Kim"
+excerpt: "Joonkyung Kim is a Ph.D. student at Texas A&M University working on robotic safety: safe multi-robot coordination, safety under uncertainty, and safety for AI-enabled robots."
+author_profile: false
+redirect_from:
+  - /about/
+  - /about.html
+---
+
+<section class="profile">
+  <img class="profile__photo" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="{{ site.author.name }}">
+  <div class="profile__text">
+    <h1>{{ site.author.name }}</h1>
+    <p class="profile__role">Ph.D. student in Computer Science and Engineering, Texas A&amp;M University</p>
+
+    <p>I work on robotic safety for real-world deployment, with a focus on environmental uncertainty and multi-agent interactions. Recently, I have been exploring how robots can actively gather information to make safe decisions under uncertainty.</p>
+    <p>I am advised by Prof. <a class="inline-link" href="https://yiweilyu-tamu.github.io/homepage/">Yiwei Lyu</a>. Before that, I received my B.S. and M.S. from Sogang University, working with Prof. <a class="inline-link" href="https://sites.google.com/site/changjoonam/">Changjoo Nam</a> at the <a class="inline-link" href="https://airobotics.sogang.ac.kr/">AI Robotics Lab</a>, and was a Visiting Scholar at Carnegie Mellon University (Aug. 2024 – Feb. 2025).</p>
+
+    <div class="contact-row">
+      <a class="copy-email" href="mailto:{{ site.author.email }}" data-email="{{ site.author.email }}" title="Click to copy"><i class="fas fa-envelope" aria-hidden="true"></i> <span class="copy-email__label">{{ site.author.email | replace: "@", " [at] " }}</span></a>
+      <a href="{{ site.author.googlescholar }}" target="_blank"><i class="ai ai-google-scholar" aria-hidden="true"></i> <span>Scholar</span></a>
+      <a href="https://github.com/{{ site.author.github }}" target="_blank"><i class="fab fa-github" aria-hidden="true"></i> <span>GitHub</span></a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank"><i class="fab fa-linkedin" aria-hidden="true"></i> <span>LinkedIn</span></a>
+      <a href="{{ site.author.orcid }}" target="_blank"><i class="ai ai-orcid" aria-hidden="true"></i> <span>ORCID</span></a>
+      <a href="{{ site.author.cv | relative_url }}" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"></i> <span>CV</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="home-section" id="research">
+  <h2>Research</h2>
+  <div class="themes">
+    {% for theme in site.data.research %}
+    <div class="theme">
+      <h3>{{ theme.title }}</h3>
+      <ul>
+        {% for link in theme.papers %}
+          {% assign paper = site.publications | where: "permalink", link | first %}
+          {% if paper %}<li><a class="inline-link" href="{{ paper.buttons[0].url }}" target="_blank">{{ paper.short_title | default: paper.title }}</a></li>{% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-section">
+  <h2>Selected publications</h2>
+  <div class="pub-list">
+    {% assign selected = site.publications | where_exp: "p", "p.selected" | sort: "selected" %}
+    {% for post in selected %}
+    {% include custom-publication.html post=post %}
+    {% endfor %}
+  </div>
+  <p class="home-section__more"><a class="inline-link" href="{{ '/publications/' | relative_url }}">All publications</a></p>
+</section>
+
+<section class="home-section">
+  <h2>News</h2>
+  {% assign news = site.data.news | sort: 'date' | reverse %}
+  <div class="news-list">
+    {% for item in news limit: 5 %}
+      {% include news-item.html item=item %}
+    {% endfor %}
+    {% if news.size > 5 %}
+    <details class="news-more">
+      <summary>
+        <span class="news-more__open">Show all</span>
+        <span class="news-more__close">Show less</span>
+      </summary>
+      {% for item in news offset: 5 %}
+        {% include news-item.html item=item %}
+      {% endfor %}
+    </details>
+    {% endif %}
+  </div>
+</section>

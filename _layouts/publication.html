@@ -1,0 +1,13 @@
+---
+layout: wide
+---
+
+<div class="pub-page">
+  <h1>{{ page.title }}</h1>
+  {% include pub-meta.html post=page %}
+  {% if page.header.teaser %}
+  <img class="pub-page__figure" src="{{ page.header.teaser | relative_url }}" alt="Overview figure">
+  {% endif %}
+  {{ content }}
+  <p><a class="inline-link" href="{{ '/publications/' | relative_url }}">All publications</a></p>
+</div>

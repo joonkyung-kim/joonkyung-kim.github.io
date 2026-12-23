@@ -1,0 +1,16 @@
+{% comment %} Paper / Video / Code links for one publication: include.post {% endcomment %}
+{% if include.post.buttons %}
+<p class="pub-item__links">
+  {% for btn in include.post.buttons %}
+  <a class="pub-button" href="{{ btn.url }}" target="_blank">
+    {% case btn.type %}
+      {% when "paper" %}<i class="fas fa-file-pdf" aria-hidden="true"></i> <span>Paper</span>
+      {% when "video" %}<i class="fas fa-video" aria-hidden="true"></i> <span>Video</span>
+      {% when "code" %}<i class="fas fa-code" aria-hidden="true"></i> <span>Code</span>
+      {% when "website" %}<i class="fas fa-globe" aria-hidden="true"></i> <span>Website</span>
+      {% when "presentation" %}<i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> <span>Presentation</span>
+    {% endcase %}
+  </a>
+  {% endfor %}
+</p>
+{% endif %}

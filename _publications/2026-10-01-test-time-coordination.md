@@ -5,7 +5,7 @@ category: conferences
 date: 2026-10-01
 permalink: /publication/test-time-coordination
 header:
-  teaser: /images/test_time_coordination_fig.png
+  teaser: /images/test_time_coordination_fig.webp
 authors: Dongsu Lee<sup>+</sup>, Sooraj Sathish<sup>+</sup>, <u>Joonkyung Kim</u>, Woojun Kim, and Amy Zhang
 venue: Conference on Neural Information Processing Systems (NeurIPS) Position Track, 2026
 buttons:

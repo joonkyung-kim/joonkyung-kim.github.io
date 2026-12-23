@@ -5,6 +5,12 @@
    ========================================================================== */
 
 :root {
+  /* Layout — every page hangs on one left column: the photo, theme names,
+     paper figures and dates sit in it, and all text starts at the same x. */
+  --page-width: 1160px;
+  --col: 190px;
+  --col-gap: 2.2rem;
+
   /* Accent — one color only, used for links and buttons */
   --accent: #324aa8;
   --accent-hover: #22336f;
@@ -22,8 +28,8 @@
      Used for link underlines and card hover borders. */
   --accent-soft: #9aa8d4;
 
-  /* Page background behind the white cards */
-  --page-bg: #f8f9fa;
+  /* White, so the paper figures (white backgrounds) blend into the page */
+  --page-bg: #fff;
 
   /* One family for headings and body (Roboto) */
   --font-heading: "Roboto", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -126,8 +132,6 @@ html {
 
 html,
 body {
-  /* Soft grey page background (Bootstrap's "bg-light"), so the white cards
-     and the white header stand out against it. */
   background-color: var(--page-bg);
 }
 
@@ -176,79 +180,105 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* --------------------------------------------------------------------------
-   Masthead — name leads, menu recedes
+   Header — name on the left edge, menu on the right edge of the content
    -------------------------------------------------------------------------- */
 
-.masthead {
-  /* The theme fades the header in on every page load; it reads as a flicker
-     when moving between pages. */
-  animation: none;
+.site-header {
+  position: fixed;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background-color: #fff;
+  border-bottom: 1px solid var(--rule);
 
-  /* The theme's #f2f3f3 was the faintest line on the site, yet it is the one
-     separating a fixed header from content scrolling underneath it. */
-  border-bottom-color: var(--rule);
-
-  &__inner-wrap {
-    /* The theme hard-codes the old system stack here, which would leave the
-       header as the only part of the site not set in the body font. */
-    font-family: var(--font-body);
-  }
-}
-
-.greedy-nav a {
-  color: var(--text);
-
-  &:hover {
+  a {
     color: var(--text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
   }
 }
 
-/* Site title: same voice as the page headings */
-.masthead__menu-item--lg a {
-  /* The theme makes links `display: block`, which stretches the hover bar
-     across the whole fixed-width cell. Shrink-wrapping the link puts the bar
-     exactly under the name. */
-  display: inline-block;
-  font-family: var(--font-heading);
-  font-size: 1.2em;
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--page-width);
+  height: 62px;
+  margin: 0 auto;
+  padding: 0 1em;
+
+  nav {
+    display: flex;
+    gap: 1.8rem;
+  }
+
+  nav a {
+    font-size: 0.95em;
+    line-height: 62px;
+
+    /* Current page: a line that sits on the header's own bottom border */
+    &[aria-current] {
+      color: var(--accent);
+      box-shadow: inset 0 -2px var(--accent);
+    }
+  }
+}
+
+.site-header__name {
+  font-size: 1.05em;
   font-weight: var(--fw-bold);
   letter-spacing: -0.01em;
-  color: var(--text);
+}
 
-  &:hover {
-    color: var(--accent);
+@media (max-width: 640px) {
+  .site-header__inner nav {
+    gap: 1rem;
   }
 }
 
-/* With the sidebar showing, start the first tab at the left edge of the page
-   content (sidebar 15.25% + gap 1.69% + content padding 4.24% = 21.19% of the
-   container), so the menu lines up with the "About Me" column. The nav is a
-   table, so a % width would resolve against its own shrink-wrapped size;
-   viewport units sidestep that. 1280px is the container's max-width. */
-@media (min-width: 57.8125em) {
-  .masthead__menu-item--lg {
-    width: calc((min(100vw, 1280px) - 2em) * 0.2119 - 1rem);
-    padding-right: 0;
+@media (max-width: 359px) {
+  .site-header__inner {
+    font-size: 0.85em;
   }
 }
 
-/* Nav entries: plain text in the same font as the site title */
-.masthead__menu-item:not(.masthead__menu-item--lg) > a {
-  font-family: var(--font-heading);
-  font-size: 1.1em;
-  font-weight: var(--fw-bold);
-  color: var(--text);
-  margin: 0 0.3rem;
-  padding: 0.22rem 0.7rem;
-
-  &:hover {
-    color: var(--text);
-  }
+/* The theme fades content in on every page load, which reads as a flicker */
+#main,
+.page__footer {
+  animation: none;
 }
 
-/* Current section — the theme's hover bar stays revealed, since the label stays black */
-.masthead__menu-item.is-active > a:before {
-  transform: scaleX(1);
+#main {
+  max-width: var(--page-width);
+}
+
+.page__footer {
+  background-color: transparent;
+  border-top: 1px solid var(--rule);
+  color: var(--text-muted);
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.8rem;
+    max-width: var(--page-width);
+    margin-top: 0;
+    padding: 1.3rem 1em;
+    font-size: 0.8em;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 3px;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -516,100 +546,84 @@ a.inline-link {
   }
 }
 
-/* Four fixed columns — bullet, date, tag, text — so every entry's text starts
-   at the same x and wrapped lines stay in the text column instead of
-   running back under the tag. */
 .news-item {
   display: grid;
-  grid-template-columns: 0.6rem 4.7rem 5.4rem minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: 0.5rem;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  gap: 0 var(--col-gap);
   margin-bottom: 0.7rem;
-
-  /* Decorative marker — generated content keeps it out of the text layer,
-     so screen readers and copied text skip it. */
-  &:before {
-    content: "•";
-    color: var(--text);
-  }
-}
-
-.news-item__date {
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Tinted rather than saturated: five loud badges was the original problem.
-   Note none of these use --accent — on this site blue means "clickable",
-   and these tags are labels. The word itself still carries the meaning, so
-   the color is redundant encoding and safe for color-blind readers. */
-.news-item__tag {
-  padding: 0.08rem 0.45rem;
-  text-align: center;
-  border-radius: 3px;
-  background-color: #f0f1f2;
-  color: #55595e;
-  font-size: var(--fs-small); // uppercase + letterspaced, so don't go below ~12px
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.04em;
-}
-
-/* PAPER is 5 of 8 entries, so it stays the quietest — otherwise the column
-   turns into a wall of the same badge. */
-.news-item__tag--paper {
-  background-color: #eef1f8;
-  color: #3c4a6b;
-}
-
-.news-item__tag--workshop {
-  background-color: #f3eefa;
-  color: #5b4380;
-}
-
-.news-item__tag--talk {
-  background-color: #eaf4ee;
-  color: #2f5d40;
-}
-
-.news-item__tag--award {
-  background-color: #fbf3e3;
-  color: #7a5a17;
-}
-
-.news-item__tag--milestone {
-  background-color: #f5f0ec;
-  color: #6b5546;
-}
-
-.news-item__text {
-  min-width: 0;
   line-height: 1.5;
 }
 
-/* Phones: no room for four columns, so the text drops under the date and tag
-   and aligns with the date. */
-@media (max-width: 600px) {
-  .news-item {
-    grid-template-columns: 0.6rem 4.7rem auto;
-    justify-content: start;
-    row-gap: 0.25rem;
-  }
-
-  .news-item__text {
-    grid-column: 2 / -1;
-  }
+.news-item__date {
+  color: var(--text-muted);
 }
 
 /* --------------------------------------------------------------------------
-   Publication list — no card chrome, hairline separators only
+   Publications — the same row on the home page and /publications/
    -------------------------------------------------------------------------- */
 
-/* Type marker: [C] / [J] / [W] / [U], shown on each entry and in the legend.
-   Brackets are generated content, so copied text stays "C", not "[C]". */
-.pub-type {
-  margin-right: 0.3em;
+.pub-list {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.pub-item {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--col-gap);
+
+  h3 {
+    font-size: 1em;
+    line-height: 1.35;
+  }
+}
+
+/* One frame ratio keeps the rows even; `contain` never crops a figure */
+.pub-item__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  padding: 5px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.wide .pub-item__meta {
+  margin-top: 0.2rem;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+/* The author's own name: weight, not an underline, which reads as a link */
+.pub-item__meta u {
   color: var(--text);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  border: 0;
+}
+
+.pub-item__venue {
+  margin-right: 0.6rem;
+}
+
+.pub-item__award {
+  display: inline-block; // wraps to its own line as a unit on phones
+  color: var(--text);
+}
+
+.wide .pub-item__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.35rem;
+}
+
+/* [C7], [U2] — brackets are generated, so copied text stays "C7" */
+.pub-type {
+  margin-right: 0.2em;
 
   &:before {
     content: "[";
@@ -620,125 +634,49 @@ a.inline-link {
   }
 }
 
-.pub-legend {
+.wide .pub-legend {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem 0.6rem;
-  margin: 1rem 0;
+  gap: 0.2rem 1.4rem;
+  margin-top: 0.8rem;
   color: var(--text-muted);
   font-size: var(--fs-small);
-}
 
-.pub-legend__sep {
-  color: var(--text-faint);
-}
-
-.pub-year {
-  margin: 1.8rem 0 0.7rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--rule);
-  font-family: var(--font-body);
-  font-size: var(--fs-small);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.08em;
-  /* --text-faint only reaches 3.5:1 on white, under the 4.5:1 minimum */
-  color: var(--text-muted);
-}
-
-.pub-item {
-  @include card-surface;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 1.25rem;
-  padding: 0.85rem 1.3rem;
-  margin-bottom: 0.6rem;
-  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-
-  &:hover {
-    border-color: var(--accent-soft);
-    box-shadow: 0 2px 4px rgba(20, 24, 40, 0.07), 0 8px 20px rgba(20, 24, 40, 0.08);
-    transform: translateY(-2px);
+  strong {
+    color: var(--text);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pub-item {
-    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+.wide .pub-year {
+  margin-top: 2.6rem;
 
-    &:hover {
-      transform: none;
-    }
+  h2 {
+    margin-bottom: 1.2rem;
+    font-size: 1.25em;
   }
 }
 
-.pub-item__thumb {
-  flex: 0 0 150px;
-  /* Centre on the card's horizontal axis, so the image sits mid-height
-     beside the text instead of hugging the top. */
-  align-self: center;
+.wide .page-heading {
+  margin-top: 1rem;
+  font-size: 1.8em;
+}
 
-  /* The teasers have different aspect ratios, which made every card a
-     different height. A fixed 4:3 frame keeps the list on one rhythm, and
-     `contain` shows each figure whole instead of cropping it. */
-  img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
-    background-color: #fff;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
+.wide .pub-page {
+  max-width: 900px;
+  margin-top: 1rem;
+
+  h1 {
+    margin-bottom: 0.7rem;
+    font-size: 1.6em;
+    line-height: 1.25;
   }
 }
 
-.pub-item__body {
-  flex: 1;
-  min-width: 220px;
-}
-
-.pub-item__title {
-  margin: 0 0 0.3rem;
-  font-size: 1em; // the title must outrank the author/venue lines (0.85em)
-  line-height: 1.3;
-}
-
-.pub-item__index {
-  margin-right: 0.4rem;
-  color: var(--text-faint);
-  font-weight: var(--fw-regular);
-}
-
-.pub-item__authors,
-.pub-item__venue {
-  margin: 0 0 0.15rem;
-  font-size: var(--fs-small);
-  line-height: 1.5;
-}
-
-.pub-item__authors {
-  color: var(--text-muted);
-}
-
-.pub-item__venue {
-  color: var(--text-muted);
-  font-style: italic;
-}
-
-.pub-item__award {
-  margin: 0 0 0.15rem;
-  font-size: var(--fs-small);
-  font-weight: var(--fw-bold);
-  line-height: 1.5;
-  color: var(--text);
-}
-
-.pub-item__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.1rem;
-  margin: 0.6rem 0 0;
+.pub-page__figure {
+  display: block;
+  max-width: 100%;
+  max-height: 560px;
+  margin: 2rem 0;
 }
 
 /* Icon + label action link: Paper / Video on publications, Download CV.
@@ -762,38 +700,229 @@ a.icon-link {
 }
 
 /* --------------------------------------------------------------------------
-   CV page
+   CV page — dates sit in the same column as the publication figures
    -------------------------------------------------------------------------- */
 
-.cv-actions {
-  margin: 1rem 0;
+.wide .cv-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1.4rem;
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
 
   a.icon-link {
-    font-size: 1em;
+    font-size: inherit;
   }
 }
 
-.cv-mobile-notice {
-  display: none;
-  margin: 1rem 0;
-  padding: 0.9rem 1rem;
-  background-color: #fff;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
+.wide .cv-section {
+  margin-top: 2.8rem;
+
+  h2 {
+    margin-bottom: 1.1rem;
+    font-size: 1.25em;
+  }
+}
+
+.wide .cv-item {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  gap: 0.2rem var(--col-gap);
+  margin-bottom: 1.2rem;
+
+  h3 {
+    font-size: 1em;
+    line-height: 1.5;
+  }
+
+  ul {
+    max-width: 80ch;
+    margin: 0.4rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.92em;
+  }
+
+  li {
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+  }
+}
+
+.wide .cv-item__date,
+.wide .cv-item__place {
   color: var(--text-muted);
   font-size: var(--fs-small);
 }
 
-@media (max-width: 767px) {
-  .cv-iframe-wrapper {
-    display: none;
-  }
+.wide .cv-item__date {
+  line-height: 1.8; // shares a baseline with the larger title beside it
+}
 
-  .cv-mobile-notice {
-    display: block;
+@media (max-width: 640px) {
+  .wide .cv-item {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-.cv-iframe-wrapper iframe {
-  border: 0;
+/* --------------------------------------------------------------------------
+   Wide pages (home, publications, CV) — one column, no sidebar, no cards
+   -------------------------------------------------------------------------- */
+
+.wide {
+  padding-bottom: 3rem;
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    margin: 0;
+  }
+}
+
+.home-section {
+  margin-top: 3.4rem;
+
+  > h2 {
+    margin-bottom: 1.1rem;
+    font-size: 1.35em;
+  }
+
+  /* Clear the fixed header when jumped to from the menu */
+  &[id] {
+    scroll-margin-top: 90px;
+  }
+}
+
+.home-section__more {
+  margin-top: 1.4rem !important;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--col-gap);
+  margin-top: 1.2rem;
+}
+
+.profile__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 100%;
+  border-radius: 6px;
+}
+
+.profile__text {
+  max-width: 72ch;
+
+  h1 {
+    font-size: 2em;
+    line-height: 1.1;
+  }
+}
+
+.wide .profile__role {
+  margin: 0.35rem 0 1.1rem;
+  color: var(--text-muted);
+}
+
+.wide .profile__text p + p {
+  margin-top: 0.8rem;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.theme {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  gap: 0.2rem var(--col-gap);
+  margin-bottom: 1rem;
+
+  h3 {
+    font-size: 1em;
+    line-height: 1.4;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 0.2rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+    line-height: 1.4;
+  }
+}
+
+.wide .news-list {
+  font-size: 0.95em;
+}
+
+/* Section links line up with the text column, not the figure column */
+.wide .pub-list + .home-section__more,
+.wide .news-more summary {
+  margin-left: calc(var(--col) + var(--col-gap));
+}
+
+.wide h1,
+.wide h3,
+.wide p {
+  text-wrap: pretty;
+}
+
+.wide a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .home-section {
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .pub-item {
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .pub-item__thumb {
+    aspect-ratio: 4 / 3;
+  }
+
+  .theme,
+  .news-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wide .pub-list + .home-section__more,
+  .wide .news-more summary {
+    margin-left: 0;
+  }
+
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.3rem;
+    margin-top: 0.5rem;
+  }
+
+  .profile__photo {
+    width: 150px;
+    aspect-ratio: 1;
+  }
 }

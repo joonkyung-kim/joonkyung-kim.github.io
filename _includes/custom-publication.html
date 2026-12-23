@@ -1,25 +1,23 @@
+{% comment %}
+  One publication row, shared by the home page and /publications/.
+  include.post      the publication
+  include.numbered  true to show the CV number, e.g. [C7]
+{% endcomment %}
+{% assign post = include.post %}
 <div class="pub-item">
-  <!-- Left: Thumbnail -->
-  <div class="pub-item__thumb">
-    <img src="{{ post.header.teaser | default: '/images/default-thumbnail.png' }}" alt="{{ post.title }}">
-  </div>
-
-  <!-- Right: Content -->
-  <div class="pub-item__body">
-    <h3 class="pub-item__title">
-      {% if include.prefix and include.number %}
-      <span class="pub-item__index">[{{ include.prefix }}{{ include.number }}]</span>
-      {% endif %}
-      {% assign type_badge = post.badge %}
-      {% unless type_badge %}
-        {% case post.category %}
-          {% when "conferences" %}{% assign type_badge = "C" %}
-          {% when "journals" %}{% assign type_badge = "J" %}
-          {% when "workshops" %}{% assign type_badge = "W" %}
-          {% when "manuscripts" %}{% assign type_badge = "U" %}
-        {% endcase %}
-      {% endunless %}
-      {% if type_badge %}
+  <img class="pub-item__thumb" src="{{ post.header.teaser | default: '/images/default-thumbnail.webp' | relative_url }}" alt="" loading="lazy">
+  <div>
+    <h3>
+      {% if include.numbered %}
+        {% assign type_badge = post.badge %}
+        {% unless type_badge %}
+          {% case post.category %}
+            {% when "conferences" %}{% assign type_badge = "C" %}
+            {% when "journals" %}{% assign type_badge = "J" %}
+            {% when "workshops" %}{% assign type_badge = "W" %}
+            {% when "manuscripts" %}{% assign type_badge = "U" %}
+          {% endcase %}
+        {% endunless %}
         {% comment %} Number within the category, oldest = 1, to match the CV. {% endcomment %}
         {% assign same_type = site.publications | where: "category", post.category | sort: "date" %}
         {% assign pub_num = "" %}
@@ -28,37 +26,6 @@
       {% endif %}
       {{ post.title }}
     </h3>
-
-    {% if post.authors %}
-    <p class="pub-item__authors">{{ post.authors }}</p>
-    {% endif %}
-
-    {% if post.venue %}
-    <p class="pub-item__venue">{{ post.venue }}</p>
-    {% endif %}
-
-    {% if post.workshop %}
-    <p class="pub-item__venue">
-      {% if post.workshop_url %}<a class="inline-link" href="{{ post.workshop_url }}" target="_blank">{{ post.workshop }}</a>{% else %}{{ post.workshop }}{% endif %}
-    </p>
-    {% endif %}
-
-    {% if post.award %}
-    <p class="pub-item__award"><i class="fas fa-trophy"></i> {{ post.award }}</p>
-    {% endif %}
-
-    {% if post.buttons %}
-    <p class="pub-item__links">
-      {% for btn in post.buttons %}
-      <a class="pub-button" href="{{ btn.url }}" target="_blank">
-        {% if btn.type == "paper" %}<i class="fas fa-file-pdf"></i> <span>Paper</span>{% endif %}
-        {% if btn.type == "video" %}<i class="fas fa-video"></i> <span>Video</span>{% endif %}
-        {% if btn.type == "code" %}<i class="fas fa-code"></i> <span>Code</span>{% endif %}
-        {% if btn.type == "website" %}<i class="fas fa-globe"></i> <span>Website</span>{% endif %}
-        {% if btn.type == "presentation" %}<i class="fas fa-chalkboard-teacher"></i> <span>Presentation</span>{% endif %}
-      </a>
-      {% endfor %}
-    </p>
-    {% endif %}
+    {% include pub-meta.html post=post %}
   </div>
 </div>

@@ -1,0 +1,7 @@
+{% comment %} Authors, venue, award and links for one publication: include.post {% endcomment %}
+{% assign p = include.post %}
+<p class="pub-item__meta">{{ p.authors }}</p>
+<p class="pub-item__meta"><em class="pub-item__venue">{{ p.venue }}</em>
+{% if p.workshop %}<span class="pub-item__award">{% if p.award %}<i class="fas fa-trophy" aria-hidden="true"></i> <strong>{{ p.award }}</strong>, {% endif %}<a class="inline-link" href="{{ p.workshop_url }}" title="{{ p.workshop }}" target="_blank">{{ p.workshop_short | default: p.workshop }}</a></span>
+{% elsif p.award %}<span class="pub-item__award"><i class="fas fa-trophy" aria-hidden="true"></i> <strong>{{ p.award }}</strong></span>{% endif %}</p>
+{% include pub-links.html post=p %}

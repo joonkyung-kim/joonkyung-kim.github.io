@@ -1,0 +1,21 @@
+# Research themes on the home page, in display order.
+# papers: each `permalink` must match a file in _publications/; its `short_title`
+# is used as the link label (falls back to the full title).
+
+- title: "Safe multi-robot coordination"
+  papers:
+    - /publication/cc-hgcbf
+    - /publication/ca-brf
+    - /publication/ca-hcbf
+    - /publication/merry-go-round
+    - /publication/escaping-local-minima
+    - /publication/safe-interval-rrt
+
+- title: "Safety under uncertainty"
+  papers:
+    - /publication/gm-ipc
+
+- title: 'Safety for <span class="nowrap">AI-enabled</span> robots'
+  papers:
+    - /publication/care
+    - /publication/modular-safety-guardrails

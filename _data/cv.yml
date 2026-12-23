@@ -1,0 +1,73 @@
+# Content of /cv/. Keep in step with files/Joonkyung_Kim_CV.pdf.
+updated: "Nov. 2026"
+
+sections:
+  - title: Education
+    items:
+      - date: "Aug. 2025 – Present"
+        title: "Ph.D. student in Computer Science and Engineering"
+        place: "Texas A&M University, College Station, TX, USA"
+        note: "Advisor: Yiwei Lyu"
+      - date: "Mar. 2023 – Aug. 2025"
+        title: "M.S. in Electronic Engineering"
+        place: "Sogang University, Seoul, South Korea"
+        note: "Advisor: Changjoo Nam"
+      - date: "Mar. 2017 – Feb. 2023"
+        title: "B.S. in Electronic Engineering"
+        place: "Sogang University, Seoul, South Korea"
+        note: "Cum Laude"
+
+  - title: Research experience
+    items:
+      - date: "Aug. 2025 – Present"
+        title: "Research Assistant, Robotics Lab"
+        place: "Texas A&M University"
+        points:
+          - "Uncertainty-aware decision-making and control for safe robotic operation"
+          - "Control-theoretic safety frameworks and capability-aware decentralized policies for heterogeneous multi-robot systems"
+          - "Safety for embodied AI beyond physical safety, including semantic and human-centered considerations"
+      - date: "Aug. 2024 – Feb. 2025"
+        title: "Visiting Scholar, Advanced Agent-Robotics Technology Lab"
+        place: "Carnegie Mellon University"
+        points:
+          - "Collision avoidance for visual navigation foundation models"
+      - date: "Sep. 2022 – Aug. 2025"
+        title: "Research Assistant / Undergraduate Intern, AI Robotics Lab"
+        place: "Sogang University"
+        points:
+          - "Multi-robot simulation (PyBullet, Isaac Sim) and real-robot systems (ROS 2, TurtleBot 4) for navigation experiments"
+          - "Deep reinforcement learning-based navigation in confined spaces"
+          - "Pick-and-place with a mobile manipulator, using the ROS Navigation Stack"
+
+  - title: Awards, scholarships and grants
+    items:
+      - date: "Sep. 2026"
+        title: "Best Paper Award"
+        place: "IROS 2026 RWCMRC-2 Workshop"
+      - date: "May 2026"
+        title: "Student Travel Grant"
+        place: "American Control Conference (ACC) 2026"
+      - date: "Aug. 2024 – Feb. 2025"
+        title: "AI Intensive Education Program at Carnegie Mellon University"
+        place: "Fully funded by IITP and the Ministry of Science and ICT, South Korea"
+      - date: "Mar. 2023 – Aug. 2025"
+        title: "Sogang Scholarship"
+        place: "Graduate scholarship, Sogang University"
+
+  - title: Teaching
+    items:
+      - date: "Fall 2026"
+        title: "Teaching Assistant, Analysis of Algorithms (CSCE 629)"
+        place: "Texas A&M University"
+      - date: "Spring 2024"
+        title: "Teaching Assistant, Introduction to Control Systems (EEE3141)"
+        place: "Sogang University"
+
+  - title: Academic service
+    items:
+      - date: "Conferences"
+        title: "Reviewer"
+        place: "ICRA (2025, 2027), IROS (2025, 2026), CoRL (2025, 2026), NeurIPS (2026), IFAC (2026)"
+      - date: "Journals"
+        title: "Reviewer"
+        place: "Autonomous Robots (2025), IEEE RA-L (2026)"

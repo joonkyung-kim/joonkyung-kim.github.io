@@ -5,7 +5,9 @@ category: conferences
 date: 2025-05-01
 permalink: /publication/escaping-local-minima
 header:
-  teaser: /images/graphical abstract.png
+  teaser: /images/graphical_abstract.webp
+short_title: "Escaping Local Minima"
+selected: 3 # order on the home page
 authors: <u>Joonkyung Kim</u>, Sangjin Park, Wonjong Lee, Woojun Kim, Hyunga Choi, Nakju Doh, and Changjoo Nam<sup>*</sup>
 venue: Int. Conf. on Robotics and Automation (ICRA), 2025
 buttons:

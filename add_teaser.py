@@ -2,7 +2,7 @@ import os
 import frontmatter
 
 PUBLICATION_DIR = "_publications"
-DEFAULT_TEASER_PATH = "/images/default-thumbnail.png"
+DEFAULT_TEASER_PATH = "/images/default-thumbnail.webp"
 
 
 def add_teaser_to_file(filepath):
