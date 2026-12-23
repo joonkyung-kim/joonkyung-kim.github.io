@@ -1,0 +1,35 @@
+{% comment %}
+  A crossing seen from above. The corner building hides a pedestrian from the
+  robot. On hover the robot pulls out to look round the corner: the hidden
+  (shaded) part of the street shrinks, and so does the uncertainty about the
+  pedestrian. Ground units (u, v) map to the screen by the matrix below; the
+  building's corner, which the ray pivots on, is at (15, -15).
+{% endcomment %}
+<svg class="art art--uncertainty" viewBox="0 0 260 130" aria-hidden="true" focusable="false">
+  <defs><clipPath id="unc-street"><path d="M15-15h25v30H15z"/></clipPath></defs>
+  <g transform="translate(-45.5 -20) scale(1.35)"><g transform="matrix(1 .5 -1 .5 130 70)" clip-path="url(#unc-street)"><g transform="translate(15 -15)"><path class="shade" d="M-40-120h200v120H-40z"/></g></g></g>
+  <g filter="url(#ink)"><g transform="translate(-45.5 -20) scale(1.35)">
+    <path class="street" d="M157 73.5L163 76.5M103 73.5L97 76.5M152 76L158 79M108 76L102 79M147 78.5L153 81.5M113 78.5L107 81.5M142 81L148 84M118 81L112 84M137 83.5L143 86.5M123 83.5L117 86.5M123 56.5L117 53.5M137 56.5L143 53.5M118 59L112 56M142 59L148 56M113 61.5L107 58.5M147 61.5L153 58.5M108 64L102 61M152 64L158 61M103 66.5L97 63.5M157 66.5L163 63.5M130 85L155 97.5L130 110L105 97.5z"/>
+    <path class="street street--fill" d="M105 42.5L130 55L155 42.5L155 29.5L130 17L105 29.5zM105 29.5L130 42L155 29.5M130 42L130 55"/>
+    <path class="street street--fill" d="M50 70L75 82.5L100 70L100 57L75 44.5L50 57zM50 57L75 69.5L100 57M75 69.5L75 82.5"/>
+    <path class="street" d="M107.5 38.8L110.8 40.4M132.5 48.8L135.8 47.1M115.8 42.9L119.2 44.6M140.8 44.6L144.2 42.9M124.2 47.1L127.5 48.8M149.2 40.4L152.5 38.8M107.5 34.8L110.8 36.4M132.5 44.8L135.8 43.1M115.8 38.9L119.2 40.6M140.8 40.6L144.2 38.9M124.2 43.1L127.5 44.8M149.2 36.4L152.5 34.8M52.5 66.2L55.8 67.9M77.5 76.2L80.8 74.6M60.8 70.4L64.2 72.1M85.8 72.1L89.2 70.4M69.2 74.6L72.5 76.2M94.2 67.9L97.5 66.2M52.5 62.2L55.8 63.9M77.5 72.2L80.8 70.6M60.8 66.4L64.2 68.1M85.8 68.1L89.2 66.4M69.2 70.6L72.5 72.2M94.2 63.9L97.5 62.2"/>
+    <g transform="matrix(1 .5 -1 .5 130 70)">
+      <g transform="translate(15 -15)"><path class="sight ray ray--near" d="M-34.200 0H0"/><path class="sight ray ray--far" d="M0 0H42"/></g>
+      <g class="belief"><ellipse class="safe" rx="11" ry="10"/></g>
+    </g>
+    <g class="peek"><g>
+        <path class="body" d="M-14 -1L-2 5L14 -3L14 -10L2 -16L-14 -8zM-14 -8L-2 -2L14 -10M-2 -2L-2 5"/>
+        <path class="body" d="M-7 -9L0 -5.5L7 -9L7 -17L0 -20.5L-7 -17zM-7 -17L0 -13.5L7 -17M0 -13.5L0 -5.5"/>
+        <circle class="dot" cx="-3.5" cy="-12.8" r="1.7"/>
+        <ellipse class="body" cx="1" cy="3" rx="2.4" ry="3.2"/><ellipse class="body" cx="11" cy="-2" rx="2.4" ry="3.2"/>
+    </g></g>
+    <path class="body" d="M160 70L185 82.5L210 70L210 52L185 39.5L160 52zM160 52L185 64.5L210 52M185 64.5L185 82.5"/>
+    <path d="M162.5 65.2L165.8 66.9M187.5 75.2L190.8 73.6M170.8 69.4L174.2 71.1M195.8 71.1L199.2 69.4M179.2 73.6L182.5 75.2M204.2 66.9L207.5 65.2M162.5 59.2L165.8 60.9M187.5 69.2L190.8 67.6M170.8 63.4L174.2 65.1M195.8 65.1L199.2 63.4M179.2 67.6L182.5 69.2M204.2 60.9L207.5 59.2"/>
+    <g class="walker"><g class="person">
+      <g transform="translate(0 -9)"><path class="stride stride--a" d="M0 0l-2 9"/></g>
+      <g transform="translate(0 -9)"><path class="stride stride--b" d="M0 0l2 9"/></g>
+      <path class="body" d="M-3.500-7v-5q0-4 3.500-4t3.500 4v5z"/><circle class="body" cy="-19.500" r="3.200"/>
+    </g></g>
+    <g class="street street--fill"><path d="M130 102v-8"/><circle cx="130" cy="88" r="7"/></g>
+  </g></g>
+</svg>

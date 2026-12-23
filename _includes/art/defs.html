@@ -1,0 +1,35 @@
+{% comment %}
+  Shared pieces for the research drawings. The filter gives straight vector
+  lines a slight hand-drawn wobble. Included once per page.
+{% endcomment %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+    </filter>
+    <!-- Two-deck robot with a camera; stands on y=0, centred on x=0 -->
+    <symbol id="bot-tall" overflow="visible">
+      <path class="body" d="M-20-10h40v-14h-40z"/>
+      <path d="M-15-24v-20M15-24v-20M-15-50v-14M15-50v-14"/>
+      <path class="body" d="M-20-44h40v-6h-40z"/>
+      <path class="body" d="M-20-64h40v-5h-40z"/>
+      <path class="body" d="M-8-69v-13h18v13z"/>
+      <circle class="dot" cx="5" cy="-75.500" r="2.600"/>
+      <circle class="body" cx="-12" cy="-7" r="7"/><circle class="body" cx="12" cy="-7" r="7"/>
+    </symbol>
+    <!-- Low car-like robot with a lidar puck -->
+    <symbol id="bot-car" overflow="visible">
+      <path class="body" d="M-28-9v-10q0-4 5-4h9l6-9h16l8 9h7q5 0 5 4v10z"/>
+      <path class="body" d="M-6-32v-7h12v7z"/>
+      <circle class="body" cx="-16" cy="-7" r="7.500"/><circle class="body" cx="16" cy="-7" r="7.500"/>
+    </symbol>
+    <!-- Small round robot -->
+    <symbol id="bot-round" overflow="visible">
+      <path class="body" d="M-17-7q-1-27 17-27t17 27z"/>
+      <path d="M0-34v-9"/><circle class="body" cx="0" cy="-45" r="2.500"/>
+      <circle class="dot" cx="6" cy="-20" r="2.600"/>
+      <circle class="body" cx="0" cy="-5" r="5"/>
+    </symbol>
+  </defs>
+</svg>

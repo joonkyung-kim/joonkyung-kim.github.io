@@ -1,0 +1,40 @@
+{% comment %}
+  Example A in "Modular Safety Guardrails Are Necessary for Foundation-Model-
+  Enabled Robots in the Real World" (arXiv 2602.04056, Sec. 6): a household
+  robot carries a hot pan when a child comes in. The guardrail widens the
+  keep-out region for the thermal hazard and reroutes to a farther counter.
+{% endcomment %}
+<svg class="art art--guardrail" viewBox="0 0 260 130" aria-hidden="true" focusable="false">
+  <defs><clipPath id="grd-air"><path d="M0 0h260v118H0z"/></clipPath></defs>
+  <g filter="url(#ink)">
+    <path class="street" d="M176 18h38v28h-38zM195 18v28M176 32h38"/>
+    <path class="ground" d="M8 118h244"/>
+    <path class="body" d="M14 118V84h38v34zM10 84v-4h46v4zM33 84v34M29 98v6M37 98v6"/>
+    <path class="body" d="M168 118V84h34v34zM164 84v-4h42v4zM185 84v34M181 98v6M189 98v6"/>
+    <path class="plan" d="M150 60q16-18 33 10M176 65l7 6 3-9"/>
+    <path class="replan" d="M146 54C132 2 52 0 36 31M35 22l1 10 9-4"/>
+
+    <g clip-path="url(#grd-air)"><g class="walker"><g transform="translate(0 102)"><circle class="safe keepout" r="16"/></g></g></g>
+    <g class="walker"><g transform="translate(0 118)">
+      <g transform="translate(0 -11)"><path class="stride stride--a" d="M0 0l-3 11"/></g>
+      <g transform="translate(0 -11)"><path class="stride stride--b" d="M0 0l3 11"/></g>
+      <path class="body" d="M-6-9l2-8q1-3 4-3t4 3l2 8z"/><circle class="body" cy="-26" r="6"/><path d="M-1-32q1-4 4-3"/>
+    </g></g>
+
+    <g class="roll"><g transform="translate(108 118)">
+      <g class="turn">
+        <g transform="translate(-3 -36)"><path class="stride stride--a limb" d="M0 0l2 18-2 18h6"/></g>
+        <g transform="translate(4 -36)"><path class="stride stride--b limb" d="M0 0l2 18-2 18h6"/></g>
+        <path class="body" d="M-11-66q0-4 4-4H8q4 0 4 4l-3 31H-8z"/>
+        <path d="M0-70v-4"/>
+        <path class="body" d="M-8-90q0-4 4-4h9q4 0 4 4v12q0 4-4 4h-9q-4 0-4-4z"/><path d="M1-85h8"/><circle class="dot" cx="5" cy="-85" r="1.800"/>
+        <path class="shield" d="M0-60l6 2.500v4.500q0 5-6 8-6-3-6-8v-4.500z"/>
+        <g class="pan">
+          <path class="body" d="M31-46h21v2q0 5-5 5H36q-5 0-5-5z"/><path d="M31-45H20"/>
+          <path class="steam" d="M37-51q-3-4 0-7t0-7M46-51q-3-4 0-7t0-7"/>
+        </g>
+        <path class="limb" d="M7-63l5 15 11 3"/>
+      </g>
+    </g></g>
+  </g>
+</svg>

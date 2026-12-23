@@ -1,0 +1,45 @@
+{% comment %}
+  A drone, a wheeled robot and a quadruped sharing a city street. Movement is
+  in _sass/_custom.scss under "City scene". Alternative: coordination.html.
+{% endcomment %}
+<svg class="art art--city" viewBox="0 0 260 130" aria-hidden="true" focusable="false">
+  <g class="skyline" filter="url(#ink)">
+    <path d="M10 118V66h26v52M36 80h20v38M56 118V44h30v74M64 44V34h14v10M92 118V74l14-9 14 9v44M126 118V52h24v66M150 70h22v48M178 118V40h28v78M192 40V28M212 118V62h30v56"/>
+    <path d="M17 76h5M26 76h5M17 88h5M26 88h5M63 55h5M74 55h5M63 67h5M74 67h5M63 79h5M74 79h5M133 62h4M141 62h4M133 74h4M141 74h4M185 51h5M195 51h5M185 63h5M195 63h5M185 75h5M195 75h5M219 72h6M230 72h6M219 84h6M230 84h6"/>
+  </g>
+  <g filter="url(#ink)">
+    <path class="ground" d="M6 118h248"/>
+
+    <g class="city-drone"><g class="city-drone__bob">
+      <circle class="safe" r="22"/>
+      <path d="M-15-4h30M-15-4v-4M15-4v-4M-6 4l-3 6M6 4l3 6"/>
+      <path class="rotor" d="M-22-8h14"/><path class="rotor" d="M8-8h14"/>
+      <rect class="body" x="-8" y="-6" width="16" height="10" rx="3"/>
+      <circle class="dot" cx="3" cy="0" r="1.800"/>
+    </g></g>
+
+    <g class="city-rover"><g transform="translate(0 118)">
+      <circle class="safe" cy="-19" r="30"/>
+      <g class="city-rover__turn">
+        <path d="M-15-30v-14"/><path class="flag" d="M-15-44l9 3-9 4z"/>
+        <path class="body" d="M-20-8v-17q0-5 5-5h27q8 0 8 9v13z"/>
+        <path d="M-20-20h40"/><circle class="dot" cx="14" cy="-14" r="2"/>
+        <g transform="translate(-13 -6)"><g class="wheel"><circle class="body" r="6"/><path d="M-6 0h12M0-6v12"/></g></g>
+        <g transform="translate(13 -6)"><g class="wheel"><circle class="body" r="6"/><path d="M-6 0h12M0-6v12"/></g></g>
+      </g>
+    </g></g>
+
+    <g class="city-dog"><g transform="translate(0 118)">
+      <circle class="safe" cy="-22" r="33"/>
+      <g class="city-dog__turn">
+        <g transform="translate(-14 -25)"><path class="leg leg--b" d="M0 0l-6 12 5 13"/></g>
+        <g transform="translate(13 -25)"><path class="leg leg--a" d="M0 0l-6 12 5 13"/></g>
+        <path class="body" d="M-21-36h36q5 0 5 5v3q0 5-5 5h-33q-6 0-6-6v-2q0-5 3-5z"/>
+        <path class="body" d="M17-43h10q4 0 4 4v4q0 3-4 3h-10z"/>
+        <circle class="dot" cx="26" cy="-38" r="1.800"/>
+        <g transform="translate(-16 -25)"><path class="leg leg--a" d="M0 0l-6 12 5 13"/></g>
+        <g transform="translate(11 -25)"><path class="leg leg--b" d="M0 0l-6 12 5 13"/></g>
+      </g>
+    </g></g>
+  </g>
+</svg>
