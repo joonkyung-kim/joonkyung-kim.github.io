@@ -12,12 +12,14 @@ redirect_from:
 <section class="hero">
   <div class="hero__lead">
     <img class="hero__photo" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="{{ site.author.name }}">
-    <h1>Hello, my name is Joonkyung Kim. I’m a Ph.D. student working on keeping robots safe in the real world.</h1>
-    <p class="hero__role">Computer Science and Engineering, <span class="nowrap">Texas A&amp;M University</span></p>
+    <div>
+      <h1>Hello, my name is Joonkyung Kim. I’m a Ph.D. student working on keeping robots safe in the real world.</h1>
+      <p class="hero__role">Computer Science and Engineering, <span class="nowrap">Texas A&amp;M University</span></p>
+    </div>
   </div>
   <div class="hero__about">
     <p>My research focuses on environmental uncertainty and multi-agent interactions. Recently, I have been exploring how robots can actively gather information to make safe decisions under uncertainty.</p>
-    <p>I am advised by Prof. <a class="inline-link" href="https://yiweilyu-tamu.github.io/homepage/">Yiwei Lyu</a>. Before that, I received my B.S. and M.S. from Sogang University, working with Prof. <a class="inline-link" href="https://sites.google.com/site/changjoonam/">Changjoo Nam</a> at the <a class="inline-link" href="https://airobotics.sogang.ac.kr/">AI Robotics Lab</a>, and was a Visiting Scholar at Carnegie Mellon University (Aug. 2024 – Feb. 2025).</p>
+    <p>I am advised by Prof. <a class="inline-link" href="https://yiweilyu-tamu.github.io/homepage/">Yiwei Lyu</a>. Before that, I received my B.S. and M.S. from Sogang University, working with Prof. <a class="inline-link" href="https://sites.google.com/site/changjoonam/">Changjoo Nam</a> at the <a class="inline-link" href="https://airobotics.sogang.ac.kr/">AI Robotics Lab</a>, and was a Visiting Scholar at Carnegie Mellon University <span class="nowrap">(Aug. 2024 – Feb. 2025).</span></p>
     <div class="contact-row">
       <a class="copy-email" href="mailto:{{ site.author.email }}" data-email="{{ site.author.email }}" title="Click to copy"><i class="fas fa-envelope" aria-hidden="true"></i> <span class="copy-email__label">{{ site.author.email | replace: "@", " [at] " }}</span></a>
       <a href="{{ site.author.googlescholar }}" target="_blank"><i class="ai ai-google-scholar" aria-hidden="true"></i> <span>Scholar</span></a>

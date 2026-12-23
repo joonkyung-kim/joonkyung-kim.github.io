@@ -802,14 +802,12 @@ a.icon-link {
   margin-top: 1.4rem !important;
 }
 
-/* Opening: photo and one sentence on the left, the details on the right,
-   both ending on the same line */
+/* Opening: photo and one sentence side by side, centred on the page as one
+   block; the details below fill the block's width. 38.4em is the headline set
+   on two lines. */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 2rem 4rem;
-  margin-top: 1.8rem;
+  max-width: calc(var(--col) + var(--col-gap) + 38.4em);
+  margin: 1.8rem auto 0;
 
   h1 {
     font-size: 1.55em;
@@ -819,13 +817,23 @@ a.icon-link {
   }
 }
 
+.hero__lead {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.4rem var(--col-gap);
+}
+
+.wide .hero__lead h1 {
+  text-wrap: balance;
+}
+
 .hero__photo {
   display: block;
-  width: 170px;
+  width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
   object-position: 50% 78%;
-  margin-bottom: 1.5rem;
   border-radius: 6px;
 }
 
@@ -836,6 +844,8 @@ a.icon-link {
 }
 
 .wide .hero__about {
+  margin-top: 1.8rem;
+
   p {
     font-size: 0.92em;
     line-height: 1.6;
@@ -1282,8 +1292,6 @@ a.icon-link {
 
 @media (max-width: 800px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.4rem;
     margin-top: 1rem;
   }
 
@@ -1303,9 +1311,18 @@ a.icon-link {
     aspect-ratio: 4 / 3;
   }
 
+  .hero__lead,
   .themes,
   .news-item {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__photo {
+    width: 150px;
+  }
+
+  .wide .hero__about {
+    margin-top: 1.4rem;
   }
 
   .wide .pub-list + .home-section__more,
